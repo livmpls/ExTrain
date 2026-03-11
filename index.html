@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExTrain — Olivia Kunkel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0f2744; --off-white: #f5f4f0; --white: #ffffff;
+  --rule: #d4d0c8; --text: #1a1a1a; --text-mid: #475569; --text-light: #94a3b8;
+  --accent: #c8a96e; --green: #166534;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--text); line-height: 1.6; }
+
+/* TOPBAR */
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--off-white); border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 52px; }
+.topbar-brand { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--navy); }
+.topbar-right { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-light); letter-spacing: 0.05em; }
+
+/* HERO */
+.hero { padding-top: 52px; display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; }
+.hero-left { background: var(--navy); padding: 72px 56px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+.hero-left::before { content: 'EX'; position: absolute; bottom: -60px; right: -20px; font-family: 'Playfair Display', serif; font-size: 320px; font-weight: 700; color: rgba(255,255,255,0.025); line-height: 1; pointer-events: none; }
+.tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(38px, 4vw, 58px); font-weight: 700; color: white; line-height: 1.1; margin-bottom: 20px; }
+.hero-title em { font-style: italic; color: var(--accent); }
+.hero-sub { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.8; max-width: 360px; margin-bottom: 40px; font-weight: 300; }
+.hero-byline { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 0.08em; }
+.hero-byline span { color: var(--accent); margin-left: 12px; border: 1px solid rgba(200,169,110,0.3); padding: 3px 10px; }
+
+.hero-right { background: var(--white); padding: 72px 56px; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.stat { background: var(--white); padding: 20px; }
+.stat-val { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: 12px; color: var(--text-mid); line-height: 1.4; }
+
+.spec-table { width: 100%; border-collapse: collapse; border: 1px solid var(--rule); }
+.spec-table tr { border-bottom: 1px solid var(--rule); }
+.spec-table tr:last-child { border-bottom: none; }
+.spec-table td { padding: 10px 14px; font-size: 13px; }
+.spec-table td:first-child { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: var(--text-light); background: var(--off-white); width: 110px; }
+.spec-table td:last-child { color: var(--text); font-weight: 500; }
+.spec-table td.ok { color: var(--green); font-family: 'DM Mono', monospace; font-size: 11px; }
+
+/* DOCS */
+.docs-wrap { background: var(--white); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 72px 0; }
+.docs-inner { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+.sec-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); margin-bottom: 10px; }
+.sec-title { font-family: 'Playfair Display', serif; font-size: clamp(24px, 2.5vw, 34px); font-weight: 700; color: var(--navy); line-height: 1.15; margin-bottom: 32px; }
+
+.doc-table { width: 100%; border-collapse: collapse; border: 1px solid var(--rule); }
+.doc-table thead tr { background: var(--navy); }
+.doc-table thead th { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); padding: 12px 16px; text-align: left; font-weight: 400; }
+.doc-table thead th:first-child { padding-left: 22px; }
+.doc-table tbody tr { border-bottom: 1px solid var(--rule); transition: background 0.12s; }
+.doc-table tbody tr:last-child { border-bottom: none; }
+.doc-table tbody tr:hover { background: #faf9f6; }
+.doc-table tbody td { padding: 13px 16px; vertical-align: middle; }
+.doc-table tbody td:first-child { padding-left: 22px; }
+.doc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-light); }
+.doc-title { font-size: 13px; font-weight: 600; color: var(--navy); }
+.doc-desc { font-size: 12px; color: var(--text-mid); margin-top: 2px; line-height: 1.45; }
+.cat { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; white-space: nowrap; }
+.cat-s { background: #e8f0fe; color: #1a56b0; }
+.cat-t { background: #f0fdf4; color: var(--green); }
+.cat-c { background: #fff7ed; color: #c2410c; }
+.cat-e { background: #faf5ff; color: #7c3aed; }
+.cat-m { background: #fef9ec; color: #b45309; }
+.doc-status { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--green); }
+
+/* DEMO BAND */
+.demo-band { background: var(--navy); padding: 56px 40px; }
+.demo-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center; }
+.demo-title { font-family: 'Playfair Display', serif; font-size: clamp(20px, 2.2vw, 30px); font-weight: 700; color: white; line-height: 1.2; margin-bottom: 8px; }
+.demo-title em { font-style: italic; color: var(--accent); }
+.demo-body { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 500px; font-weight: 300; }
+.demo-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+.btn-primary { display: inline-block; background: var(--accent); color: #0d1117; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 13px 24px; font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+.btn-primary:hover { background: #d4b87a; transform: translateY(-1px); }
+.demo-note { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 0.06em; text-align: right; }
+
+/* ABOUT */
+.about-wrap { padding: 72px 0; }
+.about-inner { max-width: 1120px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 260px 1fr; gap: 64px; align-items: start; }
+.about-name { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.about-role { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 20px; display: block; }
+.cred-table { width: 100%; border-collapse: collapse; }
+.cred-table tr { border-bottom: 1px solid var(--rule); }
+.cred-table td { padding: 8px 0; font-size: 12px; vertical-align: top; }
+.cred-table td:first-child { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-light); letter-spacing: 0.06em; width: 80px; padding-right: 10px; }
+.about-copy p { font-size: 15px; line-height: 1.82; color: var(--text-mid); margin-bottom: 0; }
+
+/* FOOTER */
+footer { background: var(--navy); padding: 28px 40px; display: flex; justify-content: space-between; align-items: center; }
+.footer-brand { font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.45); }
+.footer-brand strong { color: white; }
+.footer-meta { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.22); text-align: right; line-height: 1.7; }
+
+/* ANIMATIONS */
+.hero-left > * { opacity: 0; animation: fadeUp 0.6s ease forwards; }
+.hero-left .tag        { animation-delay: 0.15s; }
+.hero-left .hero-title { animation-delay: 0.28s; }
+.hero-left .hero-sub   { animation-delay: 0.42s; }
+.hero-left .hero-byline{ animation-delay: 0.54s; }
+.hero-right { opacity: 0; animation: fadeUp 0.6s ease forwards 0.45s; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.12s; } .d2 { transition-delay: 0.22s; }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { min-height: 55vh; padding: 56px 28px; }
+  .hero-right { padding: 40px 28px; }
+  .demo-inner { grid-template-columns: 1fr; gap: 28px; }
+  .demo-actions { align-items: flex-start; }
+  .about-inner { grid-template-columns: 1fr; gap: 40px; }
+  .topbar, .demo-band, .docs-inner, .about-inner { padding-left: 24px; padding-right: 24px; }
+  footer { flex-direction: column; gap: 10px; text-align: center; }
+  .footer-meta { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-brand">ExTrain &nbsp;·&nbsp; Olivia Kunkel</div>
+  <div class="topbar-right">March 2026</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="tag">Medical device manufacturing · v5.0 · Active pilot</div>
+    <h1 class="hero-title">Training management<br>for regulated<br><em>manufacturing.</em></h1>
+    <p class="hero-sub">Full-stack, AI-powered. Built in one week by a Quality Engineer. In active pilot with real operators, real supervisors, and real records.</p>
+    <div class="hero-byline">OLIVIA KUNKEL <span>Quality Engineer</span></div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-val">&lt;1wk</div><div class="stat-label">Concept to working<br>platform</div></div>
+      <div class="stat"><div class="stat-val">1</div><div class="stat-label">Person — design,<br>build, documentation</div></div>
+      <div class="stat"><div class="stat-val">4</div><div class="stat-label">User roles,<br>server-enforced RBAC</div></div>
+      <div class="stat"><div class="stat-val">12</div><div class="stat-label">Portfolio documents<br>in this package</div></div>
+    </div>
+    <table class="spec-table">
+      <tr><td>Stack</td><td>React + Node.js + Replit DB</td></tr>
+      <tr><td>AI</td><td>Claude Sonnet 4 (Anthropic)</td></tr>
+      <tr><td>Hosting</td><td>Replit — SOC 2 Type II (2025)</td></tr>
+      <tr><td>Infra</td><td>GCP — ISO 27001 certified</td></tr>
+      <tr><td>Encryption</td><td>TLS 1.2+ in transit · AES-256 at rest</td></tr>
+      <tr><td>Auth</td><td>SHA-256 · Bearer tokens · RBAC</td></tr>
+      <tr><td>Part 11</td><td class="ok">✓ E-sig · Audit log · Session timeout</td></tr>
+      <tr><td>Status</td><td class="ok">✓ Active pilot · Path to production documented</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- DOCUMENT REGISTER -->
+<div class="docs-wrap">
+  <div class="docs-inner">
+    <div class="reveal">
+      <div class="sec-label">Document register</div>
+      <h2 class="sec-title">12 documents. The full picture.</h2>
+    </div>
+    <table class="doc-table reveal d1">
+      <thead>
+        <tr>
+          <th style="width:50px">#</th>
+          <th>Document</th>
+          <th style="width:130px">Category</th>
+          <th style="width:88px">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="doc-num">01</span></td><td><div class="doc-title">Cover &amp; Portfolio Index</div><div class="doc-desc">Framing, context, and complete document index</div></td><td><span class="cat cat-s">Strategy</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+        <tr><td><span class="doc-num">02</span></td><td><div class="doc-title">Builder's Narrative</div><div class="doc-desc">How I thought about the problem, what I built, and what the week demonstrates</div></td><td><span class="cat cat-s">Strategy</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+        <tr><td><span class="doc-num">03</span></td><td><div class="doc-title">Executive Case Study</div><div class="doc-desc">The gap, the design approach, what's been built, and where it stands</div></td><td><span class="cat cat-s">Strategy</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+        <tr><td><span class="doc-num">04</span></td><td><div class="doc-title">Kaizen Readiness Brief</div><div class="doc-desc">Why training competency needs to be established before process improvement begins</div></td><td><span class="cat cat-e">Execution</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+        <tr><td><span class="doc-num">05</span></td><td><div class="doc-title">Live Platform Demo</div><div class="doc-desc">Password-protected demo — AI module builder, training delivery, supervisor sign-off, audit trail</div></td><td><span class="cat cat-t">Technical</span></td><td><a href="https://extrain.replit.app/demo" target="_blank" class="doc-status" style="color:var(--green);text-decoration:none;">↗ Live</a></td></tr>
+        <tr><td><span class="doc-num">06</span></td><td><div class="doc-title">Technical Overview</div><div class="doc-desc">Stack, architecture, data model, and AI Builder workflow</div></td><td><span class="cat cat-t">Technical</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+        <tr><td><span class="doc-num">07</span></td><td><div class="doc-title">Software Validation Proposal</div><div class="doc-desc">GAMP 5 classification, IQ/OQ/PQ strategy, risk-based test cases — structured to be executed</div></td><td><span class="cat cat-c">Compliance</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+        <tr><td><span class="doc-num">08</span></td><td><div class="doc-title">Compliance &amp; Security Evaluation</div><div class="doc-desc">Full assessment against ISO 13485, 21 CFR Part 820, and 21 CFR Part 11</div></td><td><span class="cat cat-c">Compliance</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+        <tr><td><span class="doc-num">09</span></td><td><div class="doc-title">Project Charter</div><div class="doc-desc">Scope, stakeholder map, phased deployment plan, and risk register</div></td><td><span class="cat cat-e">Execution</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+        <tr><td><span class="doc-num">10</span></td><td><div class="doc-title">Blog Post — The So What</div><div class="doc-desc">Written in response to The So What — on domain expertise, context engineering, and what regulated environments add to the framework</div></td><td><span class="cat cat-m">Comms</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+        <tr><td><span class="doc-num">11</span></td><td><div class="doc-title">Team Testing Resources</div><div class="doc-desc">UAT test script and structured feedback form for the current pilot testers</div></td><td><span class="cat cat-e">Execution</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+        <tr><td><span class="doc-num">12</span></td><td><div class="doc-title">Future Roadmap</div><div class="doc-desc">Near-term feature plan — from compliance tool to workforce capability platform</div></td><td><span class="cat cat-s">Strategy</span></td><td><span class="doc-status">✓ Complete</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DEMO BAND -->
+<div class="demo-band">
+  <div class="demo-inner reveal">
+    <div>
+      <div class="demo-title">The platform is <em>live.</em></div>
+      <p class="demo-body">The demo is built to show how ExTrain works — the AI module builder, training delivery, supervisor sign-off, and the audit trail. It runs against real seeded data across all three roles. Some administrative features are scoped out of the demo environment. The full platform is in testing with the extrusion quality and operations supervisor teams.</p>
+    </div>
+    <div class="demo-actions">
+      <a href="https://extrain.replit.app/demo" target="_blank" class="btn-primary">→ Open Demo</a>
+      <div class="demo-note">Password provided separately</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-wrap">
+  <div class="about-inner">
+    <div class="reveal">
+      <div class="about-name">Olivia Kunkel</div>
+      <span class="about-role">Quality Engineer</span>
+      <table class="cred-table">
+        <tr><td>Background</td><td>Biomedical Engineering</td></tr>
+        <tr><td>Focus</td><td>Human factors · Strategic communication</td></tr>
+        <tr><td>Industry</td><td>Medical device manufacturing</td></tr>
+        <tr><td>Experience</td><td>2 years QA / Quality systems</td></tr>
+        <tr><td>Built</td><td>ExTrain v1 → v5 (solo)</td></tr>
+      </table>
+    </div>
+    <div class="about-copy reveal d2">
+      <p>Two years into my career as a Quality Engineer at a medical device manufacturer. I built ExTrain in a week — the platform, the compliance framework, the validation strategy, and this portfolio — while working full time, with no prior development experience.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand"><strong>ExTrain</strong> &nbsp;·&nbsp; Olivia Kunkel Portfolio</div>
+  <div class="footer-meta">Quality Engineer · Medical Device Manufacturing<br>March 2026 · v5.0</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
